@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.venv/
+
+# Django
+*.db
+*.sqlite3
+*.sqlite3-journal
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Media
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp

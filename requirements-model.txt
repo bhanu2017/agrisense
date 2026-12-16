@@ -1,0 +1,4 @@
+# Install on the machine that runs your trained Keras model.
+# Match the TensorFlow version to training if possible.
+tensorflow>=2.15
+numpy>=1.26

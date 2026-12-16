@@ -1,0 +1,88 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token }}">
+<title>AgriSense — Plant Leaf Disease Identification</title>
+<link rel="stylesheet" href="{% static 'detector/styles.css' %}?v=3">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="leaf-mark" aria-hidden="true">🌿</span><div><strong>AgriSense</strong><small data-i18n="tagline">Leaf disease help for farmers</small></div></div>
+  <button id="guideBtn" class="ghost-btn" type="button" data-i18n="guide">▶ Voice guide</button>
+  <button id="voiceToggle" class="ghost-btn" type="button" data-i18n="voiceOn">🔊 Voice: On</button>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1 data-i18n="title">Check your leaf. Know the disease. Treat it right.</h1>
+    <p data-i18n="subtitle">Choose your language, upload one clear leaf photo, and hear the result in your language.</p>
+  </section>
+
+  <section id="languageCard" class="card tour-target" aria-label="Language">
+    <h2><span class="step-num">1</span> <span data-i18n="chooseLanguage">Choose your language</span></h2>
+    <div class="lang-row" role="group" aria-label="Language selection">
+      <button type="button" class="lang-btn active" data-lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="te">తెలుగు</button>
+      <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+    </div>
+  </section>
+
+  <section id="uploadCard" class="card tour-target" aria-label="Upload leaf image">
+    <h2><span class="step-num">2</span> <span data-i18n="uploadTitle">Upload a leaf photo</span></h2>
+    <p class="hint" data-i18n="uploadHint">Use one clear leaf, filling most of the photo, in daylight.</p>
+    <div class="support-box">
+      <strong data-i18n="supportedCropsTitle">Supported crops</strong>
+      <p data-i18n="supportedCrops">Apple, blueberry, cherry, corn (maize), grape, orange, peach, pepper, potato, raspberry, soybean, squash, strawberry and tomato.</p>
+      <p class="support-note" data-i18n="unsupportedCrop">If your crop is not in this list, the result may be wrong. Please ask an agriculture officer.</p>
+    </div>
+    <div class="photo-guide">
+      <div class="photo-guide-card good"><span aria-hidden="true">✅</span><strong data-i18n="goodPhoto">Good photo</strong><p data-i18n="goodPhotoHint">One leaf fills most of the photo. Take it clearly in daylight.</p></div>
+      <div class="photo-guide-card bad"><span aria-hidden="true">❌</span><strong data-i18n="badPhoto">Avoid this photo</strong><p data-i18n="badPhotoHint">Many leaves, darkness, blur, or too much background.</p></div>
+    </div>
+    <div class="upload-actions">
+      <label class="upload-action camera" for="cameraInput"><span aria-hidden="true">📷</span><strong data-i18n="takePhoto">Take photo</strong><small data-i18n="takePhotoHint">Open camera</small></label>
+      <label class="upload-action gallery" for="galleryInput"><span aria-hidden="true">🖼️</span><strong data-i18n="chooseGallery">Choose from gallery</strong><small data-i18n="chooseGalleryHint">Use an existing photo</small></label>
+    </div>
+    <p class="hint file-hint" data-i18n="fileHint">JPG / PNG · max 10 MB</p>
+    <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+    <input id="galleryInput" type="file" accept="image/*" hidden>
+    <div id="previewPanel" class="preview-panel" hidden>
+      <img id="preview" class="preview" alt="Selected leaf preview">
+      <p class="photo-ready" data-i18n="photoReady">Photo is ready. Check that the leaf is clearly visible.</p>
+      <div class="preview-actions">
+        <button id="replaceBtn" class="secondary-btn" type="button" data-i18n="replacePhoto">Choose another photo</button>
+        <button id="removeBtn" class="secondary-btn danger-outline" type="button" data-i18n="removePhoto">Remove photo</button>
+      </div>
+    </div>
+    <div id="alertBox" class="alert" role="alert" hidden></div>
+    <button id="analyzeBtn" class="primary-btn tour-target" type="button" disabled data-i18n="analyze">Check this leaf</button>
+  </section>
+
+  <section id="resultCard" class="card result" aria-live="polite" hidden>
+    <h2><span class="step-num">3</span> <span data-i18n="resultTitle">Result</span></h2>
+    <div id="resultBody"></div>
+    <div class="result-actions">
+      <button id="speakBtn" class="primary-btn" type="button" data-i18n="listenAgain">🔊 Listen again</button>
+      <button id="againBtn" class="ghost-btn dark" type="button" data-i18n="checkAnother">Check another leaf</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span id="modeBadge" class="badge">{{ status.detail }}</span>
+    <p data-i18n="disclaimer">Pesticide details shown are sample data. Always follow the product label and local agriculture officer advice.</p>
+  </footer>
+</main>
+<div id="tourOverlay" hidden></div>
+<div id="tourBox" hidden role="dialog" aria-live="polite">
+  <div id="tourArrow" aria-hidden="true">⬇</div>
+  <p id="tourText"></p>
+  <div class="tour-actions">
+    <button id="tourSkip" type="button" class="ghost-btn dark" data-i18n="skip">Skip</button>
+    <button id="tourNext" type="button" class="primary-btn small" data-i18n="next">Next</button>
+  </div>
+</div>
+<script src="{% static 'detector/app.js' %}?v=3"></script>
+</body>
+</html>
