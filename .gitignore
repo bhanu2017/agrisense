@@ -29,3 +29,9 @@ env/
 *.png
 *.gif
 *.bmp
+
+# Trained ML models (large files — exclude from Git)
+*.keras
+*.h5
+*.pb
+model/
