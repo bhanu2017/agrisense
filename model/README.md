@@ -1,11 +1,15 @@
 # Trained model
 
-This folder already contains your model and its labels:
+This folder **does not include the model file** in the repository because it exceeds GitHub's
+100 MB file size limit. You need to add it yourself:
 
-- `plant_disease_recog_model_pwp.keras` — EfficientNetB4, 160x160 input, 39 classes.
-  It has `Rescaling(1/255)` + `Normalization` built in, so `MODEL_INPUT_SCALE = 1.0`
-  is correct (raw 0-255 pixels are fed to the model).
+1. Place `plant_disease_recog_model_pwp.keras` (EfficientNetB4, 160x160 input, 39 classes)
+   and `labels.json` inside this `model/` folder.
+2. It has `Rescaling(1/255)` + `Normalization` built in, so `MODEL_INPUT_SCALE = 1.0`
+   is correct (raw 0-255 pixels are fed to the model).
 - `labels.json` — the 39 class names in the exact output order of your model.
+3. The `.gitignore` excludes `*.keras`, `*.h5`, `*.pb`, and the entire `model/` folder,
+   so your local model file will not be committed.
 
 ## Why the order matters
 

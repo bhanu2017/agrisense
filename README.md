@@ -28,11 +28,15 @@ Open http://127.0.0.1:8000/
 
 ## The trained model
 
-Your model is already in place: `model/plant_disease_recog_model_pwp.keras`
-(EfficientNetB4, 160x160 input, 39 classes) with its matching `model/labels.json`.
+The trained model file is **not included in this repository** because it exceeds GitHub's
+100 MB file size limit. You need to add it yourself:
 
-Because the model has `Rescaling(1/255)` built in, `MODEL_INPUT_SCALE = 1.0` is set in
-`agrisense/settings.py` — raw 0-255 pixels are fed to it.
+1. Place `plant_disease_recog_model_pwp.keras` (EfficientNetB4, 160x160 input, 39 classes)
+   and `labels.json` inside the `model/` folder.
+2. The model has `Rescaling(1/255)` + `Normalization` built in, so `MODEL_INPUT_SCALE = 1.0`
+   is correct in `agrisense/settings.py` (raw 0-255 pixels are fed to it).
+3. The `.gitignore` excludes `*.keras`, `*.h5`, `*.pb`, and the entire `model/` folder,
+   so your local model file will not be committed.
 
 To run real predictions, install the model runtime:
 
@@ -73,7 +77,7 @@ agrisense/
   manage.py
   requirements.txt
   requirements-model.txt
-  model/                 <- trained .keras model + labels.json (already included)
+  model/                 <- add trained .keras model + labels.json here (not in repo, see below)
   agrisense/             <- Django settings and root URLs
   detector/
     views.py             <- page + /api/predict/ endpoint
